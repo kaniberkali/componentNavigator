@@ -1,0 +1,58 @@
+<idea-plugin>
+    <id>com.dynex.componentNavigator</id>
+    <name>Component Navigator</name>
+    <vendor email="kaniberkali@dynex.com" url="https://github.com/kaniberkali">Dynex</vendor>
+    <version>1.0.0</version>
+
+    <description><![CDATA[
+        HTML tag'lerine Ctrl+Click ile component dosyalarına navigasyon sağlar.
+        <br/><br/>
+        <b>Özellikler:</b>
+        <ul>
+            <li>Özelleştirilebilir dizinler (default: /components/, /layouts/)</li>
+            <li>İsteğe bağlı prefix kontrolü</li>
+            <li>Ctrl+Click ile dosyaya git</li>
+            <li>.php dosya desteği</li>
+        </ul>
+        <br/>
+        <b>Örnek:</b>
+        <code>&lt;dx_button&gt;</code> → <code>components/dx_button.php</code>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <h3>1.0.0</h3>
+        <ul>
+            <li>İlk sürüm</li>
+            <li>HTML tag'leri için Ctrl+Click desteği</li>
+            <li>Component dosya navigasyonu</li>
+            <li>Ayarlanabilir dizinler</li>
+            <li>İsteğe bağlı prefix kontrolü</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectConfigurable
+                groupId="language"
+                instance="com.dynex.componentNavigator.ComponentNavigatorConfigurable"
+                id="com.dynex.componentNavigator.ComponentNavigatorConfigurable"
+                displayName="Component Navigator"
+                nonDefaultProject="true"/>
+        <applicationService
+                serviceImplementation="com.dynex.componentNavigator.ComponentNavigatorSettings"/>
+        <gotoDeclarationHandler
+                implementation="com.dynex.componentNavigator.ComponentGotoDeclarationHandler"/>
+        <psi.referenceContributor
+                language="HTML"
+                implementation="com.dynex.componentNavigator.ComponentReferenceContributor"/>
+        <lang.inspectionSuppressor
+                language="HTML"
+                implementationClass="com.dynex.componentNavigator.ComponentInspectionSuppressor"/>
+        <annotator
+                language="HTML"
+                implementationClass="com.dynex.componentNavigator.ComponentHighlightAnnotator"/>
+        <projectViewNodeDecorator
+                implementation="com.dynex.componentNavigator.ComponentFileDecorator"/>
+    </extensions>
+</idea-plugin>
